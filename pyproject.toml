@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "git-guardian"
+version = "0.1.0"
+description = "AI-powered Git commit security checker with a 3-tier analysis pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "click>=8.0",
+    "openai>=1.0",
+    "rich>=13.0",
+]
+
+[project.scripts]
+git-guardian = "git_guardian.cli:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
